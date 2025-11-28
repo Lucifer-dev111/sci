@@ -1,0 +1,28 @@
+clear; clc; close;
+
+Nbits = 10000
+Eb_No_db =0:1:12
+Ber_sim= zeros(Eb_No_db)
+Ber_theory = zeros(Eb_No_db)
+
+bits = grand(1,Nbits , "uin" ,0,1)
+symbols = 2*bits-1;
+
+for k = 1: length(Eb_No_db)
+    Eb_No = 10^(Eb_No_db(k)/10)
+    No = 1/Eb_No
+    
+    noise = sqrt(No/2)*rand(1,Nbits , "normal");
+    
+    rx = symbols +noise
+    
+    bits_hat = rx>0
+    
+    Ber_sim(k) = sum(bits_hat <> bits)/Nbits
+    Ber_theory(k) = 0.5* erfc(sqrt(Eb_No));
+    
+end
+
+figure()
+
+subplot(semilogy)
